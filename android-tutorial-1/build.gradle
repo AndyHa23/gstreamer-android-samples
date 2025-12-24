@@ -3,6 +3,8 @@ apply plugin: 'org.jetbrains.kotlin.android'
 
 android {
     compileSdkVersion 32
+    namespace 'org.freedesktop.gstreamer.tutorials.tutorial_1'
+
 
     defaultConfig {
         applicationId "org.freedesktop.gstreamer.tutorials.tutorial_1"
@@ -56,6 +58,10 @@ android {
         ndkBuild {
             path 'jni/Android.mk'
         }
+    }
+    buildFeatures {
+        renderScript true
+        aidl true
     }
 }
 

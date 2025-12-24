@@ -8,15 +8,13 @@ LOCAL_SHARED_LIBRARIES := gstreamer_android
 LOCAL_LDLIBS := -llog -landroid
 include $(BUILD_SHARED_LIBRARY)
 
-GSTREAMER_ROOT_ANDROID := D:/Projects/gstreamer-1.0-android-universal-1.20.6
+GSTREAMER_ROOT_ANDROID := /Users/joe/Documents/Android/gstreamer
 
 ifndef GSTREAMER_ROOT_ANDROID
 $(error GSTREAMER_ROOT_ANDROID is not defined!)
 endif
 
-ifeq ($(TARGET_ARCH_ABI),armeabi)
-GSTREAMER_ROOT        := $(GSTREAMER_ROOT_ANDROID)/arm
-else ifeq ($(TARGET_ARCH_ABI),armeabi-v7a)
+ifeq ($(TARGET_ARCH_ABI),armeabi-v7a)
 GSTREAMER_ROOT        := $(GSTREAMER_ROOT_ANDROID)/armv7
 else ifeq ($(TARGET_ARCH_ABI),arm64-v8a)
 GSTREAMER_ROOT        := $(GSTREAMER_ROOT_ANDROID)/arm64
