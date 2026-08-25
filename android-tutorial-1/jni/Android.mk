@@ -3,12 +3,12 @@ LOCAL_PATH := $(call my-dir)
 include $(CLEAR_VARS)
 
 LOCAL_MODULE    := tutorial-1
-LOCAL_SRC_FILES := tutorial-1.c dummy.cpp
+LOCAL_SRC_FILES := tutorial-1.c
 LOCAL_SHARED_LIBRARIES := gstreamer_android
 LOCAL_LDLIBS := -llog
 include $(BUILD_SHARED_LIBRARY)
 
-GSTREAMER_ROOT_ANDROID := D:/Projects/gstreamer-1.0-android-universal-1.20.6
+GSTREAMER_ROOT_ANDROID := ~/projects/android/gstreamer-1.0-android-universal-1.20.7
 
 ifndef GSTREAMER_ROOT_ANDROID
 $(error GSTREAMER_ROOT_ANDROID is not defined!)

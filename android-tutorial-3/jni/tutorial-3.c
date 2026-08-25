@@ -178,10 +178,15 @@ app_function (void *userdata)
   data->context = g_main_context_new ();
   g_main_context_push_thread_default (data->context);
 
+//  gst-launch-1.0 udpsrc port=1234 ! application/x-rtp, payload=127 ! rtph264depay ! avdec_h264 ! videoconvert ! autovideosink
+
   /* Build pipeline */
   data->pipeline =
       gst_parse_launch ("videotestsrc ! warptv ! videoconvert ! autovideosink",
       &error);
+//  data->pipeline =
+//      gst_parse_launch ("udpsrc port=1234 ! application/x-rtp, encoding-name=H264, payload=96 ! rtph264depay ! h264parse ! avdec_h264 ! autovideosink",
+//      &error);
   if (error) {
     gchar *message =
         g_strdup_printf ("Unable to build pipeline: %s", error->message);

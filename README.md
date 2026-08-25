@@ -2,36 +2,39 @@
 
 ## About the Project 💡
 
-This project collects all Gstreamer android tutorials from **[Gstreamer official site](https://gstreamer.freedesktop.org/documentation/tutorials/android/index.html?gi-language=c#)** and add support for newer SDK version and fully translate into **[Kotlin](https://developer.android.com/kotlin/first)**.
+This project collects all GStreamer android tutorials from the **[GStreamer official site](https://gstreamer.freedesktop.org/documentation/tutorials/android/index.html?gi-language=c#)**, updates them to support newer Android SDK versions, and fully rewrites the sample code in **[Kotlin](https://developer.android.com/kotlin/first)**.
 
-🚀**Technical specification**:
-* Gradle distribution and build tool version: **[7.5](https://docs.gradle.org/7.5/release-notes.html)**
+🚀**Technical Specifications**:
+* Gradle distribution and build tool version: **[8.13](https://docs.gradle.org/8.13/release-notes.html)**
 * NDK version: **[21.4.7075529](https://github.com/android/ndk/wiki/Unsupported-Downloads#r21e)**
-* Gstreamer version: **[gstreamer-1.0-android-universal-1.20.6](https://gstreamer.freedesktop.org/releases/1.20/)**
+* GStreamer version: **[gstreamer-1.0-android-universal-1.20.7](https://gstreamer.freedesktop.org/releases/1.20/)**
 
 
-## Build instruction ⛏
-1. In Android Studio, open SDK manager and download NDK version 21.4.7075529
+## Build instructions ⛏
+### 1. Install the required NDK
+Open Android Studio → SDK Manager → SDK Tools, then install NDK 21.4.7075529.
    
 <img src="screenshots/ndk-download.png" alt="ndk-download">
 
-2. Locate and copy the path to the SDK and the above downloaded NDK folder (normally in path/to/your/sdk/ndk), then replace in local.properties:
+### 2. Download GStreamer Android 
+Download **[GStreamer Android 1.20.7](https://gstreamer.freedesktop.org/data/pkg/android/1.20.7/gstreamer-1.0-android-universal-1.20.7.tar.xz)** binaries from the official GStreamer website.
 
-<img src="screenshots/setup-local-properties.png" alt="setup-local-properties">
 
-3. Open this [link](https://gstreamer.freedesktop.org/data/pkg/android/1.20.6/) and download the binaries for Gstreamer android 1.20.6
+### 3. Configure GStreamer path
+Extract the downloaded package and update the GSTREAMER_ROOT_ANDROID variable in each tutorial module's jni/Android.mk file to point to the extracted directory.
 
-<img src="screenshots/gstreamer-download.png" alt="gstreamer-download">
+<img src="screenshots/update-makefile.png" alt="update-makefile">
 
-4. Copy the path to the downloaded Gstreamer root folder and replace the GSTREAMER_ROOT_ANDROID property in jni/Android.mk files in every tutorial module
+And update the gstAndroidRoot variable in gradle.properties also.
 
-<img src="screenshots/update-makefile.png" alt="gstreamer-download">
+<img src="screenshots/update-gradle-properties.png" alt="update-gradle-properties">
 
-5. Now select one from the configurations list and run it!
+### 4. Build and Run
+Select any tutorial module from the Android Studio run configurations and launch it.
 
 <img src="screenshots/run.png" alt="run">
 
-⚠**Note**: The first run for each module usually takes longer for building the native libraries. Stay tuned!🙂
+⚠**Note**: The first run for each module usually takes longer for compiling the native libraries. Stay tuned!🙂
 
 ## Screenshots 🖼️
 
